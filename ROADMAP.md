@@ -1,0 +1,55 @@
+# WorldPainter roadmap
+
+WorldPainter is a map-focused editor for Hearts of Iron IV. A mapmaker starts with a blank ocean, draws a world, and develops it into a playable map. The stages below describe development order. Mapmakers can revisit earlier decisions as they work.
+
+## 1. Draw a world
+
+Start on a blank ocean with land and water brushes, adjustable brush size, zoom, pan, undo, save, and reopen. Offer a vanilla-size canvas (5,632 × 2,048), a smaller practice canvas, and custom dimensions.
+
+**First release milestone.** A new user can draw two islands, join them with an isthmus, cut a channel, undo the cut, and reopen the saved world exactly as drawn without instructions.
+
+## 2. Shape geography and movement
+
+Sculpt elevation, draw rivers and lakes, and paint land and naval terrain. Paint accessibility independently across land and water. Use the same brush to reopen passes and channels.
+
+**Milestone.** Draw a mountain range with one pass and a frozen sea with one channel. The accessibility overlay shows both openings.
+
+## 3. Generate and edit provinces
+
+Brush over land or sea, choose a target province size, and preview the boundaries. Accept, regenerate, or reroll the selection. Support manual splits, merges, and border locks. Province generation must respect painted accessibility boundaries.
+
+**Milestone.** Generate small coastal provinces and larger inland provinces. Reroll the coast while preserving inland borders, the mountain pass, and the shipping channel.
+
+## 4. Organize regions and export a playable map
+
+Paint states and strategic regions, define straits and crossings, configure regional weather, and validate coverage and connectivity. Export a minimal test mod. The proposed implementation for inaccessible water blocks sea connections crossing the painted outline. Verify this behavior in-game.
+
+**First playable milestone.** Load a custom world in HOI4. Check that a land unit can traverse the pass and that fleets and convoys can use the shipping channel while respecting the surrounding barrier.
+
+## 5. Name and populate the world
+
+Generate names and values, edit individual places, and paint values across selections. Place cities and victory points. Show which properties belong to provinces, states, or editor-only annotations.
+
+**Milestone.** Give a coastal state a named port city, an inland objective, manpower, and resources. Splitting a province preserves the city's location and the state totals.
+
+## 6. Build starting infrastructure
+
+Place ports, supply hubs, and airfields. Draw railways through adjoining provinces and edit their levels. Add state infrastructure, industry, radar, anti-air, and forts.
+
+**Milestone.** Connect a port to an inland hub by rail and place an airfield. Redraw a province under the railway. Preserve the route where possible and preview any segment needing repair.
+
+## 7. Optionally add countries
+
+Assign states to countries, choose capitals, and configure starting ownership and cores. Decide whether to build this stage after the map and infrastructure workflows are usable.
+
+**Milestone.** Create two countries on the finished map and load the scenario.
+
+## Editing decisions across stages
+
+- Save coastlines, terrain, accessibility paint, and placed features independently of generated province IDs. Save accepted boundaries, including manual edits, alongside the generation settings and generator version.
+- Use a common default world seed and a roll number per generation operation, starting at zero. Regenerating with identical inputs reproduces the layout. Rerolling previews another layout within the selection and lets the author return to a previous roll. Tie random choices to map coordinates so brush traversal order does not change the result.
+- Protect locked borders and accepted neighbors by default. Keep placed features anchored to the map when boundaries move. Preview affected features and flag ambiguous repairs, such as a stranded port or broken rail segment. One undo restores the edit and its consequences together. Allow saving unfinished drafts.
+
+## Far-future idea — generate a world from an image
+
+Let a mapmaker upload an image and automatically generate an editable map from it. Keep the result available to the same geography and province tools as a hand-drawn world. Input formats and which features to infer are open design questions.
