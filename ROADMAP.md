@@ -12,7 +12,9 @@ Start on a blank ocean with land and water brushes, adjustable brush size, zoom,
 
 Sculpt elevation, draw rivers and lakes, and paint land and naval terrain. Paint accessibility independently across land and water. Use the same brush to reopen passes and channels.
 
-**Milestone.** Draw a mountain range with one pass and a frozen sea with one channel. The accessibility overlay shows both openings.
+Add a 3D preview that combines elevation, water, rivers, and terrain from the same editable map. Switch from 2D painting to an angled view of the same location, orbit and zoom, and toggle accessibility shading. Give brush input priority and refresh affected terrain after a stroke. Benchmark painting on a full-size map with the preview enabled and disabled.
+
+**Milestone.** Draw a mountain range with one pass and a frozen sea with one channel. Inspect the pass from an angle, then toggle accessibility to confirm that the painted opening aligns with the visible gap. Undo a stroke and verify both views agree.
 
 ## 3. Generate and edit provinces
 
@@ -43,6 +45,8 @@ Place ports, supply hubs, and airfields. Draw railways through adjoining provinc
 Assign states to countries, choose capitals, and configure starting ownership and cores. Decide whether to build this stage after the map and infrastructure workflows are usable.
 
 **Milestone.** Create two countries on the finished map and load the scenario.
+
+As later stages introduce provinces, states, cities, and infrastructure, expose them as optional 3D overlays. At the first playable milestone, compare a sample coastline, mountain pass, and river with the exported map in HOI4.
 
 ## Editing decisions across stages
 
